@@ -31,9 +31,10 @@ On the PNG family of a shared sample corpus (77 files: 47 PNG/APNG,
   their zlib streams (the first model: 59.0%), every one decoded back. On
   a tuning set, smaller than packPNG 2.0 (WebP-lossless) on every image,
   the photo and the synthetic diagram included;
-- the whole codec, file to `.ppa`: the 70 files of the family in **58.81%**
-  of their size, every one back byte for byte (slow for now: 40 minutes
-  for compressing, verifying and decompressing them, one thread);
+- the whole codec, file to `.ppa` (01/11/2026): the 70 files of the
+  family in **51.11%** of their size, every one back byte for byte; with
+  8 threads `ppa a` takes 220 s and `ppa x` 111 s for the whole corpus
+  (big images go in bands, coded in parallel);
 - the six CI platforms make the same `.ppa` bytes;
 - under damage (every bit of the first bytes flipped, and cuts): 64,568
   damaged files and 68,264 damaged streams, never a different rebuild nor
