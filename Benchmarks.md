@@ -10,9 +10,9 @@ repository: `tools/bench/vs.py` (compressors), `tools/bench/arch.sh`
 
 | set | files | size | what |
 |---|---|---|---|
-| corpus | 70 | 32.9 MB | the PNG family of a shared sample corpus: 45 PNG and APNG (12 of them an iPhone's CgBI), 12 MNG, 13 JNG; real files from many encoders |
-| photos | 20 | 40.3 MB | 20 of PJA's photo set (JPEG, 1.3 to 2.9 MP) decoded and written as PNG by ImageMagick 7.1.1 (libpng, zlib at its defaults) |
-| generated | 75 | 15.7 MB | five images (a photo at 960 px, a diagram, an RGBA frame, an RGBA drawing, an icon) each written 15 ways: zlib levels 1, 6, 9 with filters none and adaptive, the huffman-only and RLE strategies, gray, a 256-colour palette, 16 bits, Adam7, ImageMagick's default, optipng -o2 (zlib) and oxipng -o 2 (libdeflate) |
+| corpus | 70 | 32.9 MB | the PNG family of a shared sample corpus: 45 PNG and APNG (12 of them an iPhone's CgBI), 12 MNG, 13 JNG; real files from many encoders | 94.17%, 2.0 / 0.3 s |
+| photos | 20 | 40.3 MB | 20 of PJA's photo set (JPEG, 1.3 to 2.9 MP) decoded and written as PNG by ImageMagick 7.1.1 (libpng, zlib at its defaults) | 81.42%, 1.3 / 0.4 s |
+| generated | 75 | 15.7 MB | five images (a photo at 960 px, a diagram, an RGBA frame, an RGBA drawing, an icon) each written 15 ways: zlib levels 1, 6, 9 with filters none and adaptive, the huffman-only and RLE strategies, gray, a 256-colour palette, 16 bits, Adam7, ImageMagick's default, optipng -o2 (zlib) and oxipng -o 2 (libdeflate) | 52.27%, 0.9 / 0.2 s |
 
 oxipng's files are not zlib's: PPA keeps their deflate streams as bytes
 (its corrections mode, which would model them, is not written yet), so
@@ -63,10 +63,13 @@ One archive per set, 8 threads: written, extracted, every file compared.
 PPA has no plugin for 7-Zip or zpaq-std yet, so it goes in a row: `ppa a
 -th 8` on every file, then 7-Zip on the `.ppa` files; to extract, 7-Zip
 then `ppa x -th 8`. 7-Zip 24 (`7zz a -mmt=8`, its defaults) and zpaq-std
-2.0.3 (`-t8`, its defaults).
+2.0.3 (`-t8`, its defaults). [aqueous](https://github.com/lifthrasiir/aqueous)
+`aqr` 0.0.20261101, its release binary for Linux x86-64 (`aqr -T 8 -o
+a.aqr`, its default level `mid`; `aqr -d -T 8`): it recompresses PNG
+itself, not MNG, JNG or CgBI.
 
-| set | PPA, then 7-Zip | 7-Zip | zpaq-std 2.0.3 |
-|---|---|---|---|
+| set | PPA, then 7-Zip | 7-Zip | zpaq-std 2.0.3 | aqueous 0.0.20261101 |
+|---|---|---|---|---|
 | corpus | **38.39%**, 214.1 / 108.2 s | 84.36%, 3.2 / 0.5 s | 85.45%, 0.3 / 0.3 s |
 | photos | **58.54%**, 41.1 / 19.9 s | 99.11%, 3.8 / 1.0 s | 100.06%, 0.4 / 0.3 s |
 | generated | **25.65%**, 30.6 / 14.2 s | 70.70%, 1.2 / 0.2 s | 71.94%, 0.2 / 0.2 s |
