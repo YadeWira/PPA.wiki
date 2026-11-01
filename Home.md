@@ -12,12 +12,13 @@ ppa a image.png          # -> image.ppa
 ppa x image.ppa          # -> image.png, the same file byte for byte
 ```
 
-**Work in progress: there is no `ppa` command yet.** The codec is being
-built bottom up, one layer at a time, each with its tests; see
-[[Status]].
+**Work in progress: version 0.1.0, a first one.** Every layer works and
+so does the command, with a first prototype model, and slowly; see
+[[Status]]. No release yet: build it from source ([[Building]]).
 
-Nothing will be written under an output's name unless it verified: `a`
-will decompress its own result and compare it with the input first.
+Nothing is written under an output's name unless it verified: `a`
+decompresses its own result and compares it with the input first, and `x`
+checks the size and the BLAKE3 hash the `.ppa` carries.
 
 ## Pages
 
