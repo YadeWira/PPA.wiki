@@ -23,6 +23,7 @@ checks the size and the BLAKE3 hash the `.ppa` carries.
 ## Pages
 
 - [[Status]]: what is done, what is next, and what was measured
+- [[Benchmarks]]: size and speed against packPNG, precomp, 7-Zip and zpaq-std
 - [[What PPA handles|What-PPA-handles]]: the formats, and what is kept as bytes
 - [[How it works|How-it-works]]: the layers of the codec
 - [[Building]]: from source, and running the tests
