@@ -12,9 +12,13 @@ ppa a image.png          # -> image.ppa
 ppa x image.ppa          # -> image.png, the same file byte for byte
 ```
 
-**Work in progress: version 0.1.0, a first one.** Every layer works and
-so does the command, with a first prototype model, and slowly; see
-[[Status]]. No release yet: build it from source ([[Building]]).
+**Work in progress: version 0.1.0, no release yet.** Every layer works and
+so does the command, with three models for the pixels chosen image by
+image; see [[Status]]. Build it from source ([[Building]]).
+
+**The formats are not frozen before 1.0.0**: until then a file made with a
+0.x version may not open in a later one. From 1.0.0 on, what is published
+is read forever.
 
 Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
