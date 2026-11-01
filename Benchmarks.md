@@ -1,6 +1,6 @@
 # Benchmarks
 
-Measured on 01/11/2026, `ppa` 0.1.0 at commit `35e55e5` (the release
+Measured on 01/11/2026, `ppa` 0.1.0 at commit `bb5add8` (the release
 build: `-O3 -dPPA_FAST -dPJA_FAST`, the C with gcc), on two Xeon E5-2697A
 v4 (64 threads, with other work running). The scripts are in the
 repository: `tools/bench/vs.py` (compressors), `tools/bench/arch.sh`
@@ -10,9 +10,9 @@ repository: `tools/bench/vs.py` (compressors), `tools/bench/arch.sh`
 
 | set | files | size | what |
 |---|---|---|---|
-| corpus | 70 | 32.9 MB | the PNG family of a shared sample corpus: 45 PNG and APNG (12 of them an iPhone's CgBI), 12 MNG, 13 JNG; real files from many encoders | 94.17%, 2.0 / 0.3 s |
-| photos | 20 | 40.3 MB | 20 of PJA's photo set (JPEG, 1.3 to 2.9 MP) decoded and written as PNG by ImageMagick 7.1.1 (libpng, zlib at its defaults) | 81.42%, 1.3 / 0.4 s |
-| generated | 75 | 15.7 MB | five images (a photo at 960 px, a diagram, an RGBA frame, an RGBA drawing, an icon) each written 15 ways: zlib levels 1, 6, 9 with filters none and adaptive, the huffman-only and RLE strategies, gray, a 256-colour palette, 16 bits, Adam7, ImageMagick's default, optipng -o2 (zlib) and oxipng -o 2 (libdeflate) | 52.27%, 0.9 / 0.2 s |
+| corpus | 70 | 32.9 MB | the PNG family of a shared sample corpus: 45 PNG and APNG (12 of them an iPhone's CgBI), 12 MNG, 13 JNG; real files from many encoders |
+| photos | 20 | 40.3 MB | 20 of PJA's photo set (JPEG, 1.3 to 2.9 MP) decoded and written as PNG by ImageMagick 7.1.1 (libpng, zlib at its defaults) |
+| generated | 75 | 15.7 MB | five images (a photo at 960 px, a diagram, an RGBA frame, an RGBA drawing, an icon) each written 15 ways: zlib levels 1, 6, 9 with filters none and adaptive, the huffman-only and RLE strategies, gray, a 256-colour palette, 16 bits, Adam7, ImageMagick's default, optipng -o2 (zlib) and oxipng -o 2 (libdeflate) |
 
 oxipng's files are not zlib's: PPA keeps their deflate streams as bytes
 (its corrections mode, which would model them, is not written yet), so
@@ -28,9 +28,13 @@ all the files, and 8 processes of one file each for the others.
 
 | set | packPNG 2.0b | precomp 0.4.7 | PPA 0.1.0 |
 |---|---|---|---|
-| corpus | 76.99% | 97.81% | **51.04%** |
-| photos | 73.92% | 103.62% | **58.53%** |
-| generated | 75.59% | 95.86% | **55.39%** |
+| corpus | 76.99% | 97.81% | **56.79%** |
+| photos | 73.92% | 103.62% | **62.29%** |
+| generated | 75.59% | 95.86% | **61.91%** |
+
+With `ppa a --max` (the slow model for every image; measured with commit
+`35e55e5`, when it was the only one): 51.04%, 58.53%, 55.39%, and about
+ten times as long to extract.
 
 - packPNG 2.0b: `packPNG a -np -o -ver -th1`, its default backend (TCIP:
   preflate and WebP-lossless); `packPNG x -np -o -th1`.
@@ -44,18 +48,21 @@ Speed, the photos:
 
 | | packPNG 2.0b | precomp 0.4.7 | PPA 0.1.0 |
 |---|---|---|---|
-| compress, 1 thread | 81.4 s | 17.6 s | 230.9 s |
-| decompress, 1 thread | 8.7 s | 12.1 s | 112.8 s |
-| compress, 8 at once | 12.6 s | 2.7 s | 39.2 s |
-| decompress, 8 at once | 1.3 s | 1.9 s | 19.7 s |
+| compress, 1 thread | 77.0 s | 17.3 s | 43.7 s |
+| decompress, 1 thread | 8.3 s | 11.7 s | 14.3 s |
+| compress, 8 at once | 12.3 s | 2.6 s | 6.7 s |
+| decompress, 8 at once | 1.3 s | 2.0 s | 2.4 s |
+
+What is left of PPA's decompression is mostly zlib's choices rebuilt for
+the deflate stream, about as long as packPNG's whole decompression.
 
 All three, with 8 at once, on every set:
 
 | set | packPNG 2.0b | precomp 0.4.7 | PPA 0.1.0 |
 |---|---|---|---|
-| corpus | 14.1 / 4.5 s | 39.8 / 40.2 s | 213.6 / 102.0 s |
-| photos | 12.6 / 1.3 s | 2.7 / 1.9 s | 39.2 / 19.7 s |
-| generated | 12.6 / 1.6 s | 5.6 / 4.2 s | 29.4 / 14.2 s |
+| corpus | 13.7 / 4.3 s | 36.8 / 36.3 s | 86.9 / 36.6 s |
+| photos | 12.3 / 1.3 s | 2.6 / 2.0 s | 6.7 / 2.4 s |
+| generated | 12.4 / 1.5 s | 5.2 / 4.0 s | 17.4 / 6.8 s |
 
 ## Archivers (`arch.sh`)
 
@@ -70,9 +77,9 @@ itself, not MNG, JNG or CgBI.
 
 | set | PPA, then 7-Zip | 7-Zip | zpaq-std 2.0.3 | aqueous 0.0.20261101 |
 |---|---|---|---|---|
-| corpus | **38.39%**, 214.1 / 108.2 s | 84.36%, 3.2 / 0.5 s | 85.45%, 0.3 / 0.3 s |
-| photos | **58.54%**, 41.1 / 19.9 s | 99.11%, 3.8 / 1.0 s | 100.06%, 0.4 / 0.3 s |
-| generated | **25.65%**, 30.6 / 14.2 s | 70.70%, 1.2 / 0.2 s | 71.94%, 0.2 / 0.2 s |
+| corpus | **42.43%**, 84.7 / 34.3 s | 84.36%, 2.9 / 0.5 s | 85.45%, 0.3 / 0.2 s | 94.17%, 2.3 / 0.3 s |
+| photos | **62.30%**, 8.9 / 2.5 s | 99.11%, 3.8 / 1.0 s | 100.06%, 0.3 / 0.3 s | 81.42%, 1.3 / 0.4 s |
+| generated | **27.97%**, 18.3 / 7.1 s | 70.70%, 1.2 / 0.2 s | 71.94%, 0.2 / 0.2 s | 52.27%, 1.0 / 0.2 s |
 
 In one archive the same content compresses once: the corpus has the same
 images in several files, and the generated set's `.ppa` files of the same
