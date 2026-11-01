@@ -1,6 +1,6 @@
 # PPA
 
-PPA recompresses the **PNG family** (PNG, APNG, MNG and JNG) without loss:
+PPA (packPNG Algorithm) recompresses the **PNG family** (PNG, APNG, MNG and JNG) without loss:
 `ppa x` will give back the original **byte for byte**. It is written in
 FreePascal, with the hot loops in C and some x86-64 assembly, and no
 libraries. It is the successor of [packPNG](https://github.com/YadeWira/packPNG),
