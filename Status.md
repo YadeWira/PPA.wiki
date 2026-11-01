@@ -9,7 +9,7 @@ PPA is built bottom up: nothing moves to the next layer with a red test.
 | 2b | those choices predicted the way zlib makes them; only differences kept | zlib's own choices exact; corrections next |
 | 3 | filtered scanlines ↔ pixels, interlaced or not | done |
 | 4 | arithmetic coder | done |
-| 5 | context model of the pixels | first prototype |
+| 5 | context model of the pixels | second version |
 | 6 | the compressed stream, verified when compressing | done |
 | 7 | the `.ppa` file and the `ppa` command | done: version 0.1.0 |
 
@@ -27,8 +27,10 @@ On the PNG family of a shared sample corpus (77 files: 47 PNG/APNG,
   other 13 come from optimizers that write one block per image);
 - layer 3: 224/224 images unfiltered and back, the same pixels as
   ImageMagick where it can be checked;
-- layer 5, the first prototype model: the images in 59.0% of their zlib
-  streams (a photo 72%, RGBA frames ~50%), every one decoded back;
+- layer 5, the second model (01/11/2026): the images in **50.89%** of
+  their zlib streams (the first model: 59.0%), every one decoded back. On
+  a tuning set, smaller than packPNG 2.0 (WebP-lossless) on every image,
+  the photo and the synthetic diagram included;
 - the whole codec, file to `.ppa`: the 70 files of the family in **58.81%**
   of their size, every one back byte for byte (slow for now: 40 minutes
   for compressing, verifying and decompressing them, one thread);
