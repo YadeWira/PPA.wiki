@@ -10,7 +10,7 @@ repository: `tools/bench/vs.py` (compressors), `tools/bench/arch.sh`
 
 | set | files | size | what |
 |---|---|---|---|
-| corpus | 70 | 32.9 MB | the PNG family of a shared sample corpus: 44 PNG and APNG (12 of them an iPhone's CgBI), 13 MNG, 13 JNG; real files from many encoders |
+| corpus | 70 | 32.9 MB | the PNG family of a shared sample corpus: 45 PNG and APNG (12 of them an iPhone's CgBI), 12 MNG, 13 JNG; real files from many encoders |
 | photos | 20 | 40.3 MB | 20 of PJA's photo set (JPEG, 1.3 to 2.9 MP) decoded and written as PNG by ImageMagick 7.1.1 (libpng, zlib at its defaults) |
 | generated | 75 | 15.7 MB | five images (a photo at 960 px, a diagram, an RGBA frame, an RGBA drawing, an icon) each written 15 ways: zlib levels 1, 6, 9 with filters none and adaptive, the huffman-only and RLE strategies, gray, a 256-colour palette, 16 bits, Adam7, ImageMagick's default, optipng -o2 (zlib) and oxipng -o 2 (libdeflate) |
 
