@@ -1,6 +1,6 @@
 # Benchmarks
 
-Measured on 01/11/2026, `ppa` 0.1.0 at commit `040674e` (the release
+Measured on 01/11/2026, `ppa` 0.1.0 at commit `35e55e5` (the release
 build: `-O3 -dPPA_FAST -dPJA_FAST`, the C with gcc), on two Xeon E5-2697A
 v4 (64 threads, with other work running). The scripts are in the
 repository: `tools/bench/vs.py` (compressors), `tools/bench/arch.sh`
@@ -44,18 +44,18 @@ Speed, the photos:
 
 | | packPNG 2.0b | precomp 0.4.7 | PPA 0.1.0 |
 |---|---|---|---|
-| compress, 1 thread | 79.6 s | 17.4 s | 292.4 s |
-| decompress, 1 thread | 8.7 s | 11.7 s | 145.5 s |
-| compress, 8 at once | 12.3 s | 2.6 s | 50.7 s |
-| decompress, 8 at once | 1.3 s | 1.8 s | 24.6 s |
+| compress, 1 thread | 81.4 s | 17.6 s | 230.9 s |
+| decompress, 1 thread | 8.7 s | 12.1 s | 112.8 s |
+| compress, 8 at once | 12.6 s | 2.7 s | 39.2 s |
+| decompress, 8 at once | 1.3 s | 1.9 s | 19.7 s |
 
 All three, with 8 at once, on every set:
 
 | set | packPNG 2.0b | precomp 0.4.7 | PPA 0.1.0 |
 |---|---|---|---|
-| corpus | 13.9 / 4.4 s | 37.1 / 35.8 s | 221.5 / 111.7 s |
-| photos | 12.3 / 1.3 s | 2.6 / 1.8 s | 50.7 / 24.6 s |
-| generated | 12.4 / 1.6 s | 5.3 / 4.2 s | 33.8 / 16.9 s |
+| corpus | 14.1 / 4.5 s | 39.8 / 40.2 s | 213.6 / 102.0 s |
+| photos | 12.6 / 1.3 s | 2.7 / 1.9 s | 39.2 / 19.7 s |
+| generated | 12.6 / 1.6 s | 5.6 / 4.2 s | 29.4 / 14.2 s |
 
 ## Archivers (`arch.sh`)
 
@@ -67,9 +67,9 @@ then `ppa x -th 8`. 7-Zip 24 (`7zz a -mmt=8`, its defaults) and zpaq-std
 
 | set | PPA, then 7-Zip | 7-Zip | zpaq-std 2.0.3 |
 |---|---|---|---|
-| corpus | **38.39%**, 227.6 / 112.3 s | 84.36%, 2.9 / 0.5 s | 85.45%, 0.3 / 0.2 s |
-| photos | **58.54%**, 50.8 / 24.9 s | 99.11%, 3.7 / 0.9 s | 100.06%, 0.3 / 0.3 s |
-| generated | **25.65%**, 33.7 / 16.5 s | 70.70%, 1.1 / 0.2 s | 71.94%, 0.2 / 0.2 s |
+| corpus | **38.39%**, 214.1 / 108.2 s | 84.36%, 3.2 / 0.5 s | 85.45%, 0.3 / 0.3 s |
+| photos | **58.54%**, 41.1 / 19.9 s | 99.11%, 3.8 / 1.0 s | 100.06%, 0.4 / 0.3 s |
+| generated | **25.65%**, 30.6 / 14.2 s | 70.70%, 1.2 / 0.2 s | 71.94%, 0.2 / 0.2 s |
 
 In one archive the same content compresses once: the corpus has the same
 images in several files, and the generated set's `.ppa` files of the same
