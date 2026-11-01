@@ -20,6 +20,19 @@ Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.ppa` carries.
 
+## The family
+
+PPA belongs to a family of recompressors that share that rule: the original
+comes back byte for byte, and nothing is written unless it verified.
+
+| Sibling | Formats | Successor of |
+|---|---|---|
+| [PMPA](https://github.com/YadeWira/PMPA) | MPEG audio (MP1, MP2, MP3) | packMP3, packMP2 |
+| [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, HDR, TGA, PCX, ...) | packPNM |
+| **PPA** | the PNG family (PNG, APNG, MNG, JNG) | packPNG |
+| [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
+| [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
+
 ## Pages
 
 - [[Status]]: what is done, what is next, and what was measured
