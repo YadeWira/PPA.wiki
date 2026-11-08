@@ -32,8 +32,9 @@ fails unless the six hashes are the same: a `.ppa` made on one decodes on
 any other, with any number of threads.
 
 On 2026-11-07, before 0.1.1 was published, the Windows binaries CI built
-(commit a7f664f; Windows XP and 7 again with 6016415, whose code the
-release's tag keeps: only comments and documents changed after it) were
+(commit a7f664f, then all of them again with 6016415, whose code the
+release's tag keeps: only comments and documents changed after it; Windows
+10 on 2026-11-08) were
 run in VMs with 7-Zip 25.01: Windows XP SP3 (x86), Windows 7 SP1
 (x86 and x64) and Windows 10 (x86 and x64). On each, `ppa selftest`,
 `ppa a`, `t` and `x` of 40 sample files (every one back), `-th 1` giving
