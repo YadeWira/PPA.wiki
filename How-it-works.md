@@ -1,28 +1,59 @@
 # How it works
 
-A PNG's pixels are already compressed, with deflate. To compress them
-better, PPA has to undo deflate, model the pixels, and on the way back
-write **the same deflate bits** the original had, although deflate leaves
-the encoder many choices. Each layer below gives back exactly what it took.
+A PNG's pixels are already compressed, with deflate. PPA undoes deflate,
+codes the pixels again with models made for images, and on the way back
+writes **the same deflate bits** the original had, although deflate leaves
+the encoder many choices. Each layer gives back exactly what it took.
 
 1. **Chunks** (`ppapng`). The file is split into its chunks, and the data
-   of the image chunks is gathered into one stream per image, as a decoder
-   reads it. Recorded: where each stream was cut into chunks, APNG's
-   sequence numbers, a CRC that was wrong, bytes after the end.
-2. **Deflate**. (a) `ppadeflate` inflates each stream and records every
-   choice its encoder made: block ends and types, a dynamic block's header
-   as written, every literal and match, the pad bits. (b) `ppazlib`, a port
-   of zlib 1.3's deflate, predicts those choices from the bytes alone: a
-   stream zlib wrote is told by its parameters (level, strategy, memLevel,
-   windowBits), and one it did not will be told by its differences from the
-   prediction.
-3. **Pixels**: each scanline's filter undone, Adam7 undone.
-4. **Arithmetic coder**, and 5. **context model** of the pixels: where the
-   size is won.
-6. **Stream**: the compressed stream, decompressed and compared when
-   compressing.
-7. **File and command**: the `.ppa` file (with a BLAKE3 hash of the
-   original) and `ppa`.
+   of the image chunks (IDAT, fdAT, JDAT, JDAA) is gathered into one stream
+   per image, as a decoder reads it. Recorded: each chunk's length, APNG's
+   sequence numbers, a CRC that was wrong; every other chunk and the bytes
+   after the end are kept verbatim.
+2. **Undo deflate** (`ppadeflate`). Each stream is inflated, and every
+   choice its encoder made is recorded: block ends and types, a dynamic
+   block's header as written, every literal and match, the pad bits.
+3. **Prove it can rebuild the stream** (`ppazlib`). A port of zlib 1.3's
+   deflate predicts those choices from the bytes alone, given zlib's four
+   parameters (level, strategy, memLevel, windowBits). PPA searches for the
+   parameters, and keeps the image only if they give the very bits back;
+   otherwise the stream goes as bytes. A stream zlib wrote is then told by
+   four numbers.
+4. **Pixels** (`ppapixels`). Each line's filter is undone, and Adam7's
+   passes split; the filter bytes are kept.
+5. **Model and code** (`ppastatic`, `ppafast`, `ppamodel`, `ppaarith`).
+   Three models, chosen image by image from a sample of it: the static one
+   (LOCO-I's prediction, each residual in one of 320 contexts, coded by
+   rANS: a table lookup a sample, for photographs), the fast one (eight
+   predictors blended, the residual coded with few binary decisions) and
+   the slow one (each byte bit by bit from eight contexts, a match model,
+   two mixers and an APM). A colour channel is predicted from the channel
+   before: in the slow model's tuning, the largest single gain (doc/CODEC.md).
+   A JNG's JPEG goes to PJA's codec.
+6. **Verify.** The compressor decompresses its own stream and compares it
+   with the input before writing anything.
+7. **Wrap** (`ppaformat`). The `.ppa` adds the original's size, a
+   BLAKE3-128 hash and its extension, so `ppa x` can refuse damage and size
+   bombs before writing.
 
-Details, and everything measured, in
-[CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md).
+A large image is split into horizontal bands of at least 2 MB, coded on
+several threads; since 0.1.1 a deflate stream of zlib levels 4 to 9
+(default or filtered strategy) is also rebuilt in segments on several
+threads. The streams are the same with any number of threads
+and on every platform. The hot loops are in C, each with a Pascal reference
+that must give the same streams.
+
+Extracting is mostly zlib's choices rebuilt: on a 1920x1080 photo, about
+0.45 s of 0.74 s on one thread (01/11/2026, the static model as 0.1.0 had
+it): rebuilding a stream costs about what writing it cost zlib.
+
+PPA's format is its own: it is not compatible with packPNG's `.ppg`.
+
+## Further reading
+
+- [doc/CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md):
+  every layer, every measurement, every idea tried and dropped.
+- [doc/FORMAT.md](https://github.com/YadeWira/PPA/blob/main/doc/FORMAT.md):
+  the `.ppa` file, byte by byte.
+- [doc/STABILITY.md](https://github.com/YadeWira/PPA/blob/main/doc/STABILITY.md):
+  what every later release keeps reading.

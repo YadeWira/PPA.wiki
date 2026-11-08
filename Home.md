@@ -1,24 +1,19 @@
 # PPA
 
-**packPNG Algorithm**: recompresses the **PNG family** (PNG, APNG, MNG and JNG) without loss:
-`ppa x` will give back the original **byte for byte**. It is written in
-FreePascal, with the hot loops in C and some x86-64 assembly, and no
-libraries. It is the successor of [packPNG](https://github.com/YadeWira/packPNG),
-with a format of its own, the way [PJA](https://github.com/YadeWira/PJA)
-followed packJPG.
+**PPA** (**packPNG Algorithm**) recompresses the **PNG family** (PNG, APNG,
+MNG and JNG) without loss: PNG photographs come down to about 60% of their
+size, a mixed corpus of the family to about 56% (PPA 0.1.1, measured on
+2026-11-07; see [[Benchmarks]]), and `ppa x` gives back the original
+**byte for byte**. It is written in FreePascal, with the hot loops in C and
+no libraries; it runs on Linux, macOS and Windows (x64, and x86 from XP
+on). PPA is
+the successor of [packPNG](https://github.com/YadeWira/packPNG): a new
+codec and format of its own, not compatible with `.ppg`.
 
 ```sh
-ppa a image.png          # -> image.ppa
+ppa a image.png          # -> image.ppa, about 40% smaller for a photo
 ppa x image.ppa          # -> image.png, the same file byte for byte
 ```
-
-**Work in progress: version 0.1.0, no release yet.** Every layer works and
-so does the command, with three models for the pixels chosen image by
-image; see [[Status]]. Build it from source ([[Building]]).
-
-**The formats are not frozen before 1.0.0**: until then a file made with a
-0.x version may not open in a later one. From 1.0.0 on, what is published
-is read forever.
 
 Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
@@ -26,8 +21,7 @@ checks the size and the BLAKE3 hash the `.ppa` carries.
 
 ## The family
 
-PPA belongs to a family of recompressors that share that rule: the original
-comes back byte for byte, and nothing is written unless it verified.
+PPA belongs to a family of recompressors that share that rule.
 
 | Sibling | Formats | Successor of |
 |---|---|---|
@@ -35,16 +29,33 @@ comes back byte for byte, and nothing is written unless it verified.
 | [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, TIFF, PSD, HDR, ...) | [packPNM](https://github.com/packjpg/packPNM) |
 | **PPA** | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
-| [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
+| [PJA](https://github.com/YadeWira/PJA) | JPEG, JPEG-LS and JPEG 2000 | [packJPG](https://github.com/YadeWira/packJPG) |
+
+A JNG's JPEG goes through PJA's codec, which PPA carries inside.
 
 ## Pages
 
-- [[Status]]: what is done, what is next, and what was measured
-- [[Benchmarks]]: size and speed against packPNG, precomp, 7-Zip and zpaq-std
-- [[What PPA handles|What-PPA-handles]]: the formats, and what is kept as bytes
-- [[How it works|How-it-works]]: the layers of the codec
+- [[Installing]]: the release binaries for each platform, and checking them
+- [[Using ppa|Using-ppa]]: commands, switches, examples
+- [[What PPA handles|What-PPA-handles]]: which PNG, APNG, MNG and JNG files, and what goes as bytes
+- [[Benchmarks]]: size and speed against packPNG, precomp and archivers
+- [[Safety and robustness|Safety-and-robustness]]: damage, fuzzing, full disks, links and kills, measured against the others
+- [[Reporting bugs|Reporting-bugs]]: `ppa report`, and what it does and does not contain
+- [[The zpaq-std plugin|The-zpaq-std-plugin]]: PPA inside zpaq archives (its codecs are being written)
+- [[Library and 7-Zip|Library-and-7-Zip]]: libppa, and PPA as a 7-Zip codec
+- [[Platforms]]: what is built and tested where
 - [[Building]]: from source, and running the tests
-- [[Source layout|Source-layout]]: for contributors
+- [[Source layout|Source-layout]] and [[FreePascal pitfalls|FreePascal-pitfalls]]: for contributors
+- [[How it works|How-it-works]]: a short tour, with links to the full notes
+- [[Releases]]: what each version changed
+- [[FAQ]]
 
-The repository's own [CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md)
-goes deeper: every layer, and everything measured, with its date.
+The repository's own documents go deeper: [CLI.md](https://github.com/YadeWira/PPA/blob/main/doc/CLI.md) (the
+command), [CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md) (the codec, everything measured and
+tried, with dates), [FORMAT.md](https://github.com/YadeWira/PPA/blob/main/doc/FORMAT.md) (the `.ppa` file) and
+[LIBRARY.md](https://github.com/YadeWira/PPA/blob/main/doc/LIBRARY.md) (libppa and the 7-Zip plugin).
+
+The formats freeze at 0.9.0; until then a release may write a newer format,
+but every `.ppa` and 7-Zip archive a published release wrote opens in every
+later one. What is fixed, and what may still change, is in
+[doc/STABILITY.md](https://github.com/YadeWira/PPA/blob/main/doc/STABILITY.md).

@@ -1,0 +1,26 @@
+# Releases
+
+Every release, its binaries and their checksums are on the
+[releases page](https://github.com/YadeWira/PPA/releases). Newest first:
+
+| version | date | what changed |
+|---|---|---|
+| [0.1.1](https://github.com/YadeWira/PPA/releases/tag/v0.1.1) | 2026-11-08 | damaged or hostile `.ppa` files refused cleanly in the release build (0.1.0 could crash on 719 of about 54,900 damaged variants; now about 109,000 cases, none out of bounds); the static model with 320 contexts, codec stream version 2 (20 photos 62.29% -> 60.51%, corpus 56.79% -> 56.30%, generated 61.91% -> 58.86%); the fast model 15% fewer instructions, the same bits; one file's zlib streams rebuilt on several threads (a 1920x1080 photo extracts in 0.31 s on 8 threads, 0.80 s in 0.1.0); libppa, a C library and a 7-Zip / 7-Zip-zstd plugin (method `PPA`, experimental ID `03 7F 11`), with 16 bytes kept after each heap block on Windows (an intermittent "Data Error" in 32-bit 7-Zip on XP); `doc/STABILITY.md`. The `.ppa` file is still format 1; 0.1.0's files are read, but 0.1.0 refuses 0.1.1's ("stream version 2 not known") |
+| [0.1.0](https://github.com/YadeWira/PPA/releases/tag/v0.1.0) | 2026-11-07 | the first release: the `.ppa` file (format version 1) and codec stream version 1, three pixel models chosen image by image (static, fast, slow), a JNG's JPEG through PJA's stream 7; the command shaped as PJA 0.9.7's (`a`, `x`, `list`, `t`, `info`, `report`, `bench`, `selftest`); binaries for six platforms |
+
+0.1.1's tag was made on 2026-11-07 (local time); the release was
+published on 2026-11-08 UTC.
+
+The formats freeze at 0.9.0 (decided on 2026-11-07, as PJA's). Until then
+a release may write a newer format, but every `.ppa` and 7-Zip archive a
+published release wrote opens in every later one: `tests/ppa1/` keeps
+files 0.1.0 wrote, and CI extracts them on the six platforms. A release
+meeting a newer version refuses it before decoding, never reads it as
+something else. 1.0.0 is the release that brings a 7-Zip method ID of
+PPA's own, once 7-Zip gives one; archives with the experimental ID keep
+opening after it. Details in
+[doc/STABILITY.md](https://github.com/YadeWira/PPA/blob/main/doc/STABILITY.md).
+
+Before 0.1.0 PPA was built layer by layer from 2026-10-31, with no
+release; that history is in the git log and in
+[doc/CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md).
