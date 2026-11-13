@@ -90,6 +90,12 @@ files, whose decoder does not pay for itself: +0.04 and +0.13 points.
 With `-sa`, `-m5` also writes and extracts the photos far faster (12.5 s
 against 198 s to extract), the PNGs leaving zpaq's context model.
 
+zpaq-std 2.9.0 as published (its extra-codecs zip carries PPA 0.2.0's
+`ppa.so`), 8 threads, 13/11/2026, with the 7 MiB cap and the group weight
+in force: `-sa -m5` against `-m5` alone, photos 66.17% against 96.31%
+(15.7 / 13.3 s against 170.2 / 168.9 s to write / extract), generated
+60.43% against 69.53%, corpus 83.33% against 83.26% ([[Benchmarks]]).
+
 zpaq-std 2.9.0-rc7 (the release's code), 12/11/2026: its own `ppa.so` built
 from PPA 0.2.0's tarball writes the same streams as PPA's build on 122
 files, with 1 and 4 threads, and every archive came back with the plugins,
