@@ -43,7 +43,7 @@ A JNG's JPEG goes through PJA's codec, which PPA carries inside.
 - [[Benchmarks]]: size and speed against packPNG, precomp and archivers
 - [[Safety and robustness|Safety-and-robustness]]: damage, fuzzing, full disks, links and kills, measured against the others
 - [[Reporting bugs|Reporting-bugs]]: `ppa report`, and what it does and does not contain
-- [[The zpaq-std plugin|The-zpaq-std-plugin]]: PPA inside zpaq archives (its codecs are being written)
+- [[The zpaq-std plugin|The-zpaq-std-plugin]]: PPA inside zpaq archives (codec `ppa1`, in zpaq-std since 2.9.0)
 - [[Library and 7-Zip|Library-and-7-Zip]]: libppa, and PPA as a 7-Zip codec
 - [[Platforms]]: what is built and tested where
 - [[Building]]: from source, and running the tests

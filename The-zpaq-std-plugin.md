@@ -1,43 +1,96 @@
 # The zpaq-std plugin
 
-**Not out yet.** No release of PPA has a plugin for
-[zpaq-std](https://github.com/YadeWira/zpaq-std); it is being written.
-This page says what it will be, so that the plan is on record before it
-is published.
+PPA also ships as a codec plugin for
+[zpaq-std](https://github.com/YadeWira/zpaq-std), so the PNG, APNG and MNG
+files inside a zpaq archive get PPA's compression. zpaq-std ships it since
+2.9.0 (13/11/2026), in its extra-codecs zip for its six platforms, and
+uses it with `-sa`, after PJA's codecs; it is marked **experimental** in
+that first release. `-sat` and `-sae` name a codec by hand.
 
-## What it will be
+## Installing
 
-As PJA's ([its page](https://github.com/YadeWira/PJA/wiki/The-zpaq-std-plugin)),
-a codec plugin that zpaq-std loads from its `codecs/` folder, so that the
-PNG-family files inside a zpaq archive get PPA's compression. Each block
-will carry its codec's decoder written in ZPAQL, zpaq's own decoding
-language, so that any zpaq extracts the files
-without the plugin.
+zpaq-std's extra-codecs zip has `ppa.so` (`ppa.dll` on Windows): put it in
+the `codecs/` folder next to `zpaq-std`. PPA's releases carry the sources
+it is built from, as zpaq-std vendors them: `ppa-<tag>-zpaqstd.tar.gz`,
+with `VENDOR.md` (the build, what was checked) and `SHA256SUMS`;
+`pas/plugin/build.sh` builds the `.so` and both Windows `.dll`s.
 
-## The plan: frozen, versioned codec names
+```sh
+zpaq-std a images.zpaq images/ -sa -m5        # every codec whose plugin is there
+zpaq-std a images.zpaq images/ -sa:ppa -m5    # ppa1 alone
+zpaq-std a images.zpaq images/ -sa -rcmd -m5  # and what ppa1 refuses, with its method (below)
+```
 
-From
-[doc/STABILITY.md](https://github.com/YadeWira/PPA/blob/main/doc/STABILITY.md#the-zpaq-std-codecs-to-come):
+## The codec
 
-- Each codec will carry a versioned name. A name keeps its index, its
-  stream, what it takes and its ZPAQL decoder **byte for byte** from the
-  release that publishes it, whatever PPA's own formats do later: a block
-  is extracted through the decoder it carries, so that decoder cannot
-  change under its name.
-- A new stream, or a smaller or faster decoder for the same stream, comes
-  as a new codec with a new name.
-- Names never end in `z`, `o` or `8`, which zpaq-std's detection reads as
-  other families'.
+A codec's name freezes two things with it:
 
-That freeze is separate from the one of PPA's own formats (the `.ppa`
-file, the codec stream, the 7-Zip filter), which are fixed from 0.9.0.
+- **the stream**: what the plugin writes for a file. `ppa1`'s is PPA's
+  codec stream version 2 with every image through the static model, the
+  streams PPA does not rebuild kept as bytes.
+- **the ZPAQL decoder**: the program every block carries, in zpaq's own
+  language, so that any zpaq extracts the block without the plugin. Once
+  published, it never changes, byte for byte; a smaller or faster decoder,
+  even for the same stream, is a new codec with a new name.
 
-## Until then
+| codec | since | takes | ZPAQL |
+|---|---|---|---|
+| `ppa1` | PPA 0.2.0, zpaq-std 2.9.0 | PNG, APNG and MNG (no JNG, no MNG holding one) whose every image is 8-bit gray, gray and alpha, RGB or RGBA (Adam7 too), up to 7 MiB of filtered image a file | 19,264 bytes, `comp 0 0 $3 $4 0` |
 
-PPA inside an archive works today through 7-Zip and 7-Zip-zstd: see
-[[Library and 7-Zip|Library-and-7-Zip]]. For reference, zpaq-std 2.0.3
-without PPA left 85.45% of the corpus, 100.06% of the photos and 71.94% of
-the generated set (01/11/2026; [[Benchmarks|Benchmarks]]); a
-zpaq-std + PPA column will be added there when the plugin exists, and this
-page will then list its codecs, what `-sa` uses, the sizes and speeds of
-the ZPAQL decoders and which zpaq-std version ships it.
+What the encoder chooses may still change without a new name (the same
+decoder reads it): an image that the static model would not shrink goes
+as bytes, for one. Its detection answers 2 for a file of the PNG family it
+does not take (palette, 1, 2, 4 or 16 bits, JNG, past the cap), which
+zpaq-std's `+rcmd` stores with the codec's own recommendation.
+
+The static model is PPA's for photographs (a table lookup a sample, fast
+to decode in ZPAQL). On drawings and animations it leaves more than PPA's
+other models do; a later codec with the fast model is planned for them.
+
+## Its queries
+
+`query(what, ...)`, zpaq-std's plugin ABI 1:
+
+| what | answer |
+|---|---|
+| `ZS_QUERY_ZPAQL_ARGS` (2) | `$3 | $4 << 8` for a block's stream: log2 of H in words and of M in bytes, exactly what the decoder needs (one word or byte less and it stops with `error()`) |
+| `ZS_QUERY_SEGMENTS` (3) | 1: several files a block |
+| `ZS_QUERY_WEIGHT` (4) | a file's filtered image bytes, plus 8 KiB an image (from its headers: the same on every platform) |
+| `ZS_QUERY_GROUP_WEIGHT` (5) | 7 MiB: zpaq-std closes a group of ppa1's files before their weights pass it |
+
+The card (`ZS_DATA_INFO`) carries `fallback_ma=bzip3:9,flzma2:10,zstd:19,lzma:9,deflate:12`
+and `fallback_m=4,1,2,3,5`, measured on 50 PNG, MNG and JNG files ppa1 does
+not take (37.2 MB): bzip3:9 85.9% in 6.5 s; `-m5` 84.9% but in 147 s, so
+last.
+
+## Why the caps
+
+zpaq without the plugin runs the ZPAQL decoder at up to 4.2 s a MiB of
+image (smooth content at zlib level 9; two Xeon E5-2697A v4, zpaq 7.15 and
+zpaq-std's JIT), where the plugin takes about 0.1 s. 7 MiB of image a file
+keeps any file under about 30 s; the group's weight keeps a block, which
+zpaq decodes whole, about as slow as its largest file.
+
+## Measured
+
+zpaq-std 2.7.2 with PPA's plugin (`-sae:ppa:ppa1+1`, the blocks `-sa`
+writes), 4 threads, 11/11/2026; every file back with the plugin, without
+it and with zpaq 7.15 (Linux, and Windows XP, 7 and 10, 32 and 64 bits):
+
+| set | -m1 | -sa -m1 | -m5 | -sa -m5 |
+|---|---|---|---|---|
+| 20 photos as PNG, 40.3 MB | 100.06% | 65.62% | 96.31% | 65.35% |
+| 75 generated PNG, 15.7 MB | 72.64% | 59.42% | 69.53% | 59.14% |
+| 70 files of the PNG family, 32.9 MB | 85.82% | 85.44% | 83.26% | 83.30% |
+| 693 mixed files (95 PNG), 90.5 MB | 72.42% | 54.78% | 66.76% | 51.05% |
+| 872 mixed files (46 PNG), 80.1 MB | 62.99% | 62.97% | 55.40% | 55.53% |
+
+Where the 7 MiB cap leaves the large PNGs out, ppa1 takes only small
+files, whose decoder does not pay for itself: +0.04 and +0.13 points.
+With `-sa`, `-m5` also writes and extracts the photos far faster (12.5 s
+against 198 s to extract), the PNGs leaving zpaq's context model.
+
+zpaq-std 2.9.0-rc7 (the release's code), 12/11/2026: its own `ppa.so` built
+from PPA 0.2.0's tarball writes the same streams as PPA's build on 122
+files, with 1 and 4 threads, and every archive came back with the plugins,
+without them and with zpaq 7.15.

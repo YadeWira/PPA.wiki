@@ -51,8 +51,7 @@ yardsticks PPA is measured against ([[Benchmarks]]).
 **Can I use it inside 7-Zip or zpaq?**
 7-Zip and 7-Zip-zstd: yes, since 0.1.1, with libppa as a codec
 (`7z a -m0=PPA -m1=LZMA2`); the archive needs the plugin to be extracted
-([[Library and 7-Zip|Library-and-7-Zip]]). zpaq-std: not yet; the codecs
-are being written ([[The zpaq-std plugin|The-zpaq-std-plugin]]).
+([[Library and 7-Zip|Library-and-7-Zip]]). zpaq-std: since its 2.9.0, codec `ppa1`, `-sa` ([[The zpaq-std plugin|The-zpaq-std-plugin]]).
 
 **Something went wrong. How do I report it?**
 `ppa report FILE -o report.txt` writes a report without pixels, metadata
