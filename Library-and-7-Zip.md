@@ -38,16 +38,16 @@ do not add up, that PPA does not take, or that does not get smaller stays
 among the raw bytes. **Extracting needs the plugin too**, in every 7-Zip
 that opens the archive.
 
-Measured on 07/11/2026 with 7-Zip 25.01 and PPA 0.1.1 on Linux (two Xeon
+Measured on 15/11/2026 with 7-Zip 25.01 and PPA 0.3.0 on Linux (two Xeon
 E5-2697A v4; `-m0=PPA -m1=LZMA2 -mmt=8`, one archive per set, every file
 extracted and compared): the archive against the input, the times to write
 and to extract it.
 
 | set | files | 7-Zip + PPA | 7-Zip alone | `ppa` alone |
 |---|---|---|---|---|
-| photos as PNG | 20 | **60.51%**, 6.7 / 3.2 s | 99.11% | 60.51% |
-| the PNG family of a sample corpus | 70 | **42.06%**, 72.1 / 33.2 s | 84.36% | 56.30% |
-| generated | 75 | **27.47%**, 17.2 / 7.1 s | 70.70% | 58.86% |
+| photos as PNG | 20 | **60.51%**, 5.8 / 2.3 s | 99.11% | 60.51% |
+| the PNG family of a sample corpus | 70 | **41.98%**, 66.5 / 29.3 s | 84.36% | 56.22% |
+| generated | 75 | **26.12%**, 18.7 / 7.1 s | 70.69% | 57.52% |
 
 Where files repeat an image (the corpus holds the same pictures in several
 files, the generated set five images written many ways), LZMA2 after PPA

@@ -13,12 +13,16 @@ the encoder many choices. Each layer gives back exactly what it took.
 2. **Undo deflate** (`ppadeflate`). Each stream is inflated, and every
    choice its encoder made is recorded: block ends and types, a dynamic
    block's header as written, every literal and match, the pad bits.
-3. **Prove it can rebuild the stream** (`ppazlib`). A port of zlib 1.3's
-   deflate predicts those choices from the bytes alone, given zlib's four
-   parameters (level, strategy, memLevel, windowBits). PPA searches for the
-   parameters, and keeps the image only if they give the very bits back;
-   otherwise the stream goes as bytes. A stream zlib wrote is then told by
-   four numbers.
+3. **Prove it can rebuild the stream** (`ppazlib`, `ppaminiz`,
+   `ppacorr`, `ppapreflate`). A port of zlib 1.3's deflate predicts those
+   choices from the bytes alone, given zlib's four parameters (level,
+   strategy, memLevel, windowBits); PPA searches for them, and a stream
+   zlib wrote is then told by four numbers. Since 0.3.0 the recipe can
+   also hold zlib's flushes, miniz's flags (its deflate ported exactly),
+   or, for any other encoder, a predictor's settings and the places where
+   the stream parts from its guess. The image is kept only if the recipe
+   gives the very bits back; otherwise the stream goes as bytes
+   ([doc/PREFLATE.md](https://github.com/YadeWira/PPA/blob/main/doc/PREFLATE.md)).
 4. **Pixels** (`ppapixels`). Each line's filter is undone, and Adam7's
    passes split; the filter bytes are kept.
 5. **Model and code** (`ppastatic`, `ppafast`, `ppamodel`, `ppaarith`).

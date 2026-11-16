@@ -17,10 +17,17 @@ them all:
 - every colour type and bit depth: gray, RGB, palette, gray and alpha,
   RGBA; 1, 2, 4, 8 and 16 bits; Adam7 interlacing; any line filter, line by
   line
-- each zlib stream rebuilt from zlib's own parameters (level 1 to 9, the
-  default, filtered, Huffman-only and RLE strategies, memLevel, windowBits),
-  found by search and checked to give the very bits back; a stream may be
-  cut into chunks of any length, empty IDATs included
+- each deflate stream rebuilt bit for bit from a recipe, found by search
+  and checked to give the very bits back
+  ([doc/PREFLATE.md](https://github.com/YadeWira/PPA/blob/main/doc/PREFLATE.md));
+  a stream may be cut into chunks of any length, empty IDATs included:
+  - zlib's, from zlib's own parameters (level 1 to 9, the default,
+    filtered, Huffman-only and RLE strategies, memLevel, windowBits);
+  - since 0.3.0, zlib's with flushes and parameter changes (zlib 1.3.1,
+    1.2.5 and 1.2.3), miniz's (1.x and 3.x) from its flags, and any other
+    encoder's (zopfli, libdeflate and oxipng, advpng, 7-Zip, pngcrush's
+    odd modes) from a predictor that follows zlib's way of working and the
+    few places where the stream parts from it
 - the pixels coded by one of three models, chosen image by image: an image
   of 8-bit samples that is not a palette takes the static model (a table
   lookup a sample: photographs) unless a sample of the image shows it more
@@ -54,11 +61,10 @@ IDATs. What can be recompressed in them is.
 Anything else in a file of the family goes through with a byte model, and
 `ppa info` says what PPA does with each image stream:
 
-- deflate streams zlib did not write: zopfli, libdeflate (oxipng),
-  advpng-like optimizers that write one dynamic block for the whole image.
-  13 of the 224 streams of the sample corpus are of this kind (31/10/2026).
-  A mode that would model them as corrections to zlib's choices is not
-  written yet.
+- an image whose pixels and recipe would not take less than its deflate
+  stream (noise, a few colours: a recipe of an optimizer's stream can
+  cost more than the model saves); until 0.3.0 every stream zlib did not
+  write went this way
 - zlib level 0 (stored blocks only): not predicted yet
 - the zlib streams of text and colour-profile chunks (zTXt, iTXt, iCCP):
   not modeled yet
@@ -74,7 +80,7 @@ smaller, is stored in the `.ppa` as it is (not an error).
 
 ## Every case is checked
 
-PPA keeps an image stream as an image only if zlib's parameters give its
+PPA keeps an image stream as an image only if its recipe gives its
 deflate bits back exactly (checked, not assumed); otherwise it goes as
 bytes. And `ppa a` decompresses its whole stream and compares it with the
 input before writing anything. Tested on the 14 synthetic files of

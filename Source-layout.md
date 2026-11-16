@@ -13,6 +13,9 @@ same bits, and the suite demands it (`PPA_NOC=1` runs the Pascal ones).
 | `pas/ppapng.pas` | layer 1: a file of the PNG family (PNG, APNG, MNG, JNG) ↔ its chunks and one data stream per image, byte for byte |
 | `pas/ppadeflate.pas`, `pas/ppadeflatec.c` | layer 2a: a zlib stream (or a CgBI PNG's bare deflate) ↔ its bytes and every choice its encoder made, bit for bit; the C writes a block's tokens as bits |
 | `pas/ppazlib.pas`, `pas/ppazlibc.c` | layer 2b: zlib 1.3's deflate choices, ported from `deflate.c` and `trees.c`, so a stream zlib wrote is told by its four parameters; the C has `longest_match` and the deflate loop; the parallel rebuild of one stream in segments |
+| `pas/ppaminiz.pas`, `pas/ppaminizc.c` | layer 2b: miniz's deflate choices (1.14 and 3.0.2, `tdefl`), ported, so a stream miniz wrote is told by its flags (recipe kind 2, since 0.3.0); the C has the parse |
+| `pas/ppacorr.pas`, `pas/ppacorrc.c` | layer 2b: recipe kind 3 (since 0.3.0), a zlib-like predictor that follows the stream's own parse and the corrections where the stream parts from it, and the tree builders of other encoders (libdeflate, miniz, zopfli); the C has the hash chains and the match search |
+| `pas/ppapreflate.pas` | layer 2 as one stream's API, nothing of PNG in it (for PDA's and PRA's deflate streams too): a deflate stream ↔ its bytes and a recipe (kinds 0 to 3: zlib's parameters, zlib's flushes, miniz's flags, a predictor and its corrections), the search, the recipe's bytes, the rebuild |
 | `pas/ppapixels.pas`, `pas/ppapixc.c` | layer 3: filtered scanlines ↔ each line's filter and the image's bytes, Adam7 pass by pass; the C does Paeth filtering |
 | `pas/ppaarith.pas` | layer 4: PJA's binary arithmetic coder, the adaptive counters, stretch/squash and the mixing, integers only |
 | `pas/ppamodel.pas`, `pas/ppamodelc.c` | layer 5, the slow model: each byte bit by bit, eight contexts, a match model, two weight sets, an APM (what `--max` takes for every image) |
@@ -25,6 +28,7 @@ same bits, and the suite demands it (`PPA_NOC=1` runs the Pascal ones).
 | `pas/ppafs.pas` | writing an output: no links followed, a temporary flushed and then renamed, the signals that delete temporaries, `--clean-temps` (PJA's `pjafs.pas`) |
 | `pas/ppacli.pas` | the `ppa` command: `a`, `x`, `list`, `t`, `info`, `report`, `bench`, `selftest`; jobs, threads shared out by size, the thread that flushes outputs |
 | `pas/ppainfo.pas` | `ppa info`, and the structure in `report` and `--json`: a file's chunks and image streams, or a `.ppa`'s descriptor, without printing pixels or metadata contents |
+| `pas/ppaconsole.pas` | what PPA prints, in UTF-8 on every system (PJA's `pjaconsole`) |
 | `pas/ppareport.pas` | `ppa report`: the plain-text report and the link that opens a GitHub issue |
 | `pas/ppasysinfo.pas`, `pas/ppasysc.c` | `--version` and `--path`: version, commit, compilers, target, system, processor, the code path (C or Pascal); the C says its compiler and vector code |
 | `pas/ppabench.pas` | `ppa bench`: the best of N runs of `a`, `a --no-verify` and `x`, in a temporary folder |

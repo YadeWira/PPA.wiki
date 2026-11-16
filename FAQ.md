@@ -14,8 +14,9 @@ CI compares them on all six platforms ([[Platforms]]).
 **What if a file is not one PPA understands?**
 It still goes through: a file that is not of the PNG family, or that the
 codec does not make smaller, is stored in the `.ppa` as it is, 37 bytes
-plus its extension larger than the original. A deflate stream zlib did not
-write (zopfli, libdeflate, advpng) goes as bytes for now. `ppa info FILE`
+plus its extension larger than the original. Since 0.3.0 a deflate
+stream of any encoder (zopfli, libdeflate, advpng) is rebuilt too, not
+only zlib's. `ppa info FILE`
 says what PPA does with a file ([[What PPA handles|What-PPA-handles]]).
 
 **What happens with a damaged `.ppa`?**
