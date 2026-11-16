@@ -25,17 +25,21 @@ them all:
     filtered, Huffman-only and RLE strategies, memLevel, windowBits);
   - since 0.3.0, zlib's with flushes and parameter changes (zlib 1.3.1,
     1.2.5 and 1.2.3), miniz's (1.x and 3.x) from its flags, and any other
-    encoder's (zopfli, libdeflate and oxipng, advpng, 7-Zip, pngcrush's
-    odd modes) from a predictor that follows zlib's way of working and the
-    few places where the stream parts from it
+    encoder's (zopfli, advpng, 7-Zip, pngcrush's odd modes) from a
+    predictor that follows zlib's way of working and the few places where
+    the stream parts from it;
+  - since 0.4.0, libdeflate's (1.19 to 1.26) and so oxipng's (its `-o1` is
+    libdeflate's level 10, `-o2` 11, `-o3` and over 12), by libdeflate's
+    own compressor at the stream's level: about 10 bytes an image
 - the pixels coded by one of three models, chosen image by image: an image
   of 8-bit samples that is not a palette takes the static model (a table
   lookup a sample: photographs) unless a sample of the image shows it more
   than 15% larger than the fast model, or the image is under 256 KB
   unfiltered; then the slow model if it is 10% smaller than the fast one,
   else the fast one. Palettes, 1, 2 and 4-bit
-  and 16-bit images take the slow model. `ppa a --max` takes the slow model
-  for every image (since 0.1.1 the static model has 320 contexts, and is
+  and 16-bit images take the slow model. `ppa a -3` (`--max`) takes the
+  slow model for every image, `ppa a -1` (`--fast`, since 0.4.0) never
+  where the static or the fast one takes the image (since 0.1.1 the static model has 320 contexts, and is
   taken within 15% of the fast one instead of 25%)
 - every APNG frame's stream (fdAT, without its sequence numbers, which are
   recorded) the same way
