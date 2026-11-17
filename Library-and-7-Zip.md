@@ -34,7 +34,8 @@ window, or `-m0=PPA:x9` for PPA alone) picks PPA's: `-mx1` to `-mx3` its
 `-1` (no slow model where the fast or the static one takes the image:
 quicker to extract), `-mx4` to `-mx6` (7-Zip's default is 5) its `-2`,
 `-mx7` to `-mx9` its `-3` (the slow model for every image: smaller, ten
-to forty times slower to extract). Extracting needs nothing.
+to forty times slower to extract; since 0.5.0 also every zopfli image
+rebuilt exactly, a zopfli run each). Extracting needs nothing.
 
 PPA works as a filter, first in the chain: it finds the PNG, MNG and JNG
 files in the solid block (by their signature, then by walking their chunks
@@ -45,7 +46,7 @@ do not add up, that PPA does not take, or that does not get smaller stays
 among the raw bytes. **Extracting needs the plugin too**, in every 7-Zip
 that opens the archive.
 
-Measured on 16/11/2026 with 7-Zip 25.01 and PPA 0.4.0 on Linux (two Xeon
+Measured on 16/11/2026 with 7-Zip 25.01 and PPA 0.5.0 on Linux (two Xeon
 E5-2697A v4; `-m0=PPA -m1=LZMA2 -mmt=8`, one archive per set, every file
 extracted and compared): the archive against the input, the times to write
 and to extract it.
@@ -53,8 +54,8 @@ and to extract it.
 | set | files | 7-Zip + PPA | 7-Zip alone | `ppa` alone |
 |---|---|---|---|---|
 | photos as PNG | 20 | **60.51%**, 5.8 / 2.3 s | 99.11% | 60.51% |
-| the PNG family of a sample corpus | 70 | **41.98%**, 65.3 / 29.2 s | 84.36% | 56.22% |
-| generated | 75 | **25.71%**, 16.9 / 7.3 s | 70.69% | 57.10% |
+| the PNG family of a sample corpus | 70 | **41.98%**, 61.5 / 27.7 s | 84.36% | 56.22% |
+| generated | 75 | **25.71%**, 17.3 / 7.3 s | 70.69% | 57.10% |
 
 Where files repeat an image (the corpus holds the same pictures in several
 files, the generated set five images written many ways), LZMA2 after PPA
@@ -111,7 +112,7 @@ if (ppa_compress(png, size, &out, &n, 4) == PPA_OK) {   /* a .ppa */
   `PPA_LEVEL_MAX`; nothing records it, every release reads a file of any
   level.
 - `ppa_free` frees what the library returned (never `free()`);
-  `ppa_version` gives `"ppa 0.4.0"`.
+  `ppa_version` gives `"ppa 0.5.0"`.
 
 Every function can be called from several threads at once, no exception
 leaves the library, and errors are return codes: `PPA_OK`,

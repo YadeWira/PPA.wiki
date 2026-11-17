@@ -15,6 +15,8 @@ same bits, and the suite demands it (`PPA_NOC=1` runs the Pascal ones).
 | `pas/ppazlib.pas`, `pas/ppazlibc.c` | layer 2b: zlib 1.3's deflate choices, ported from `deflate.c` and `trees.c`, so a stream zlib wrote is told by its four parameters; the C has `longest_match` and the deflate loop; the parallel rebuild of one stream in segments |
 | `pas/ppaminiz.pas`, `pas/ppaminizc.c` | layer 2b: miniz's deflate choices (1.14 and 3.0.2, `tdefl`), ported, so a stream miniz wrote is told by its flags (recipe kind 2, since 0.3.0); the C has the parse |
 | `pas/ppalibdeflate.pas`, `pas/ppaldfc.c` | layer 2b: libdeflate's own compressor (`vendor/libdeflate`, unmodified), built with no C runtime, so a stream libdeflate or oxipng wrote is told by its level (recipe kind 2's encoder 2, codec stream version 4, since 0.4.0) |
+| `pas/ppazopfli.pas`, `pas/ppazopc.c` | layer 2b: zopfli's own deflate (`vendor/zopfli`, unmodified), built with no C runtime and the same bits everywhere (SSE2 doubles, its own correctly rounded log, its own setjmp on arm64), so a stream zopflipng or advpng `-z4` wrote is told by its iterations (recipe kind 2's encoder 3, codec stream version 5, since 0.5.0) |
+| `pas/ppamemc.c` | `memcpy`, `memmove`, `memset` and `memcmp` for the C that is not PPA's own (libdeflate's, zopfli's), linked once |
 | `pas/ppacorr.pas`, `pas/ppacorrc.c` | layer 2b: recipe kind 3 (since 0.3.0), a zlib-like predictor that follows the stream's own parse and the corrections where the stream parts from it, and the tree builders of other encoders (libdeflate, miniz, zopfli); the C has the hash chains and the match search |
 | `pas/ppapreflate.pas` | layer 2 as one stream's API, nothing of PNG in it (for PDA's and PRA's deflate streams too): a deflate stream ↔ its bytes and a recipe (kinds 0 to 3: zlib's parameters, zlib's flushes, miniz's flags, a predictor and its corrections), the search, the recipe's bytes, the rebuild |
 | `pas/ppapixels.pas`, `pas/ppapixc.c` | layer 3: filtered scanlines ↔ each line's filter and the image's bytes, Adam7 pass by pass; the C does Paeth filtering |
@@ -85,6 +87,7 @@ same bits, and the suite demands it (`PPA_NOC=1` runs the Pascal ones).
 | `scripts/fpc-i386.sh` | installs a 32-bit FreePascal from Debian's packages, for CI's `linux-x86` job |
 | `vendor/pja/` | PJA 0.9.13's vendor tarball, unmodified (sha256 in `VERSION.txt`): its codec for a JNG's JPEG (`pjacodec`, `pjajpeg`, `pjamodel`, the version 7 model in `pjav7.pas` and `pjav7c.c`, `pjasysc.c`, its `build_c.sh`; BLAKE3 is pBLAKE3's `pjablake3.pas` and `b3chunks.c`, which PPA uses too); `plugin/` is PJA's zpaq-std plugin, which PPA does not build. Not patched here: a new PJA release replaces the folder |
 | `vendor/libdeflate/` | libdeflate 1.26's compressor (`lib/deflate_compress.c` and the headers it includes), from its release tarball, unmodified (sha256 in `VERSION.txt`), for recipe kind 2's encoder 2 (since 0.4.0) |
+| `vendor/zopfli/` | zopfli 1.0.3's deflate (`src/zopfli`, without its containers and command), from its release tarball, unmodified (sha256 in `VERSION.txt`), for recipe kind 2's encoder 3 (since 0.5.0) |
 
 ## Elsewhere
 

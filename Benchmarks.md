@@ -1,6 +1,6 @@
 # Benchmarks
 
-The published PPA 0.4.0 (its release binary for Linux x86-64, and the
+The published PPA 0.5.0 (its release binary for Linux x86-64, and the
 7-Zip plugin of its library tarball) against the other recompressors that
 give a PNG back byte for byte, file by file; and inside archivers, against
 zpaq-std with PPA's `ppa1` codec, an archiver that recompresses PNG itself,
@@ -15,15 +15,24 @@ compared with its original, and every one came back
 One file at a time: [packPNG](https://github.com/YadeWira/packPNG) 2.0l
 (its default backend: preflate and WebP-lossless) and
 [precomp](https://github.com/schnaader/precomp-cpp) 0.4.7 (preflate and
-LZMA), against `ppa` 0.4.0. Each set's whole output against its input; a
+LZMA), against `ppa` 0.5.0. Each set's whole output against its input; a
 file a tool does not take, or that does not come back the same, would
 count at its own size (every tool took and gave back every file).
 
-| set | files | size | packPNG 2.0l | precomp 0.4.7 | PPA 0.4.0 | PPA 0.3.0 | PPA 0.2.1 |
-|---|---|---|---|---|---|---|---|
-| corpus: the PNG family of a sample corpus (PNG, APNG, MNG, JNG, CgBI) | 70 | 32.9 MB | 76.99% | 97.81% | **56.22%** | 56.22% | 56.30% |
-| photos as PNG (1.0 to 2.9 MP) | 20 | 40.3 MB | 73.92% | 103.62% | **60.51%** | 60.51% | 60.51% |
-| generated (zlib levels, filters and strategies, colour types, 16 bits, Adam7, optipng, oxipng) | 75 | 15.7 MB | 75.59% | 95.86% | **57.10%** | 57.52% | 58.86% |
+| set | files | size | packPNG 2.0l | precomp 0.4.7 | PPA 0.5.0 | PPA 0.4.0 | PPA 0.3.0 | PPA 0.2.1 |
+|---|---|---|---|---|---|---|---|---|
+| corpus: the PNG family of a sample corpus (PNG, APNG, MNG, JNG, CgBI) | 70 | 32.9 MB | 76.99% | 97.81% | **56.22%** | 56.22% | 56.22% | 56.30% |
+| photos as PNG (1.0 to 2.9 MP) | 20 | 40.3 MB | 73.92% | 103.62% | **60.51%** | 60.51% | 60.51% | 60.51% |
+| generated (zlib levels, filters and strategies, colour types, 16 bits, Adam7, optipng, oxipng) | 75 | 15.7 MB | 75.59% | 95.86% | **57.10%** | 57.10% | 57.52% | 58.86% |
+
+0.5.0 rebuilds zopfli's streams (zopflipng, advpng `-z4`) with zopfli's
+own deflate: the three sets hold none, and give 0.4.0's `.ppa` byte for
+byte. On the 42 zopflipng and advpng `-z4` PNGs under 400 KB of the
+preflate study's png-synth (2.2 MB), 8 at once: at the default level
+(zopfli for images of up to 64 KiB of bytes) 1,567,002 -> 1,561,175 B, 11
+images exact, extracting 4.8 -> 5.4 s; at `-3` (every zopfli image)
+1,515,618 -> 1,344,434 B (-11.3%), 37 exact, extracting 11.6 -> 40.4 s and
+compressing 35 -> 221 s: rebuilding is a zopfli run, about 0.2 MB/s.
 
 0.4.0 rebuilds libdeflate's streams, and so oxipng's, with libdeflate's
 own compressor at their level (deflate recipe kind 2's encoder 2, about
@@ -48,25 +57,25 @@ How fast, on the 20 photos, the best of three runs. "8 at once": `ppa -th
 8` on all the files; the others, 8 processes of one file each. PPA and
 packPNG (`-ver`) verify what they write; precomp does not.
 
-| | packPNG 2.0l | precomp 0.4.7 | PPA 0.4.0 | PPA 0.3.0 (15/11/2026) |
+| | packPNG 2.0l | precomp 0.4.7 | PPA 0.5.0 | PPA 0.4.0 |
 |---|---|---|---|---|
-| compress, 1 thread | 75.5 s | **16.8 s** | 28.9 s | 30.3 s |
-| decompress, 1 thread | **8.0 s** | 11.6 s | 11.4 s | 11.9 s |
-| compress, 8 at once | 12.3 s | **2.6 s** | 5.1 s | 5.2 s |
-| decompress, 8 at once | **1.3 s** | 1.8 s | 2.0 s | 2.1 s |
-| decompress one photo (`03BBDEEFD.png`, 1920x1080), 1 / 8 threads | | | 0.49 / **0.24 s** | 0.59 / 0.29 s |
+| compress, 1 thread | 75.5 s | **16.8 s** | 28.3 s | 28.9 s |
+| decompress, 1 thread | **8.0 s** | 11.6 s | 11.5 s | 11.4 s |
+| compress, 8 at once | 12.3 s | **2.6 s** | 4.9 s | 5.1 s |
+| decompress, 8 at once | **1.3 s** | 1.8 s | 2.0 s | 2.0 s |
+| decompress one photo (`03BBDEEFD.png`, 1920x1080), 1 / 8 threads | | | 0.49 / **0.26 s** | 0.49 / 0.24 s |
 
 All three with 8 at once on every set, write / extract (best of three):
 
-| set | packPNG 2.0l | precomp 0.4.7 | PPA 0.4.0 | PPA 0.3.0 (15/11/2026) |
+| set | packPNG 2.0l | precomp 0.4.7 | PPA 0.5.0 | PPA 0.4.0 |
 |---|---|---|---|---|
-| corpus | 13.6 / 4.2 s | 35.7 / 34.9 s | 34.2 / 16.4 s | 34.3 / 16.5 s |
-| photos | 12.3 / 1.3 s | 2.6 / 1.8 s | 5.1 / 2.0 s | 5.2 / 2.1 s |
-| generated | 12.2 / 1.5 s | 5.0 / 4.0 s | 15.4 / 6.7 s | 16.1 / 6.7 s |
+| corpus | 13.6 / 4.2 s | 35.7 / 34.9 s | 31.7 / 15.4 s | 34.2 / 16.4 s |
+| photos | 12.3 / 1.3 s | 2.6 / 1.8 s | 4.9 / 2.0 s | 5.1 / 2.0 s |
+| generated | 12.2 / 1.5 s | 5.0 / 4.0 s | 14.9 / 6.1 s | 15.4 / 6.7 s |
 
-PPA 0.4.0 is the smallest on every set: 27.0% smaller than packPNG on the
+PPA 0.5.0 is the smallest on every set: 27.0% smaller than packPNG on the
 corpus, 18.1% on the photos, 24.5% on the generated set. On the photos it
-compresses 2.6 times as fast as packPNG on one thread and 2.4 times at 8
+compresses 2.7 times as fast as packPNG on one thread and 2.5 times at 8
 at once; precomp compresses 1.7 times as fast as PPA on one thread, and
 its output of the photos is 3.6% larger than the PNGs. PPA decompresses
 1.4 times slower than packPNG on one thread and 1.5 times at 8 at once:
@@ -113,8 +122,8 @@ One archive per set, 8 threads; every file extracted and compared, three
 times, and every one came back. Size, then the best of three times to
 write the archive / to extract it.
 
-- **7-Zip + PPA**: 7-Zip 25.01 on Linux with PPA 0.4.0's plugin (`ppa.so`
-  of `ppa-0.4.0-lib-linux-x86_64.tar.gz`, in a `Codecs` folder beside a
+- **7-Zip + PPA**: 7-Zip 25.01 on Linux with PPA 0.5.0's plugin (`ppa.so`
+  of `ppa-0.5.0-lib-linux-x86_64.tar.gz`, in a `Codecs` folder beside a
   copy of `/usr/lib/7zip/7z` and `7z.so`, as CI's test does), `7z a
   -m0=PPA -m1=LZMA2 -mmt=8`, `7z x -mmt=8`
   ([[Library and 7-Zip|Library-and-7-Zip]]).
@@ -131,9 +140,9 @@ write the archive / to extract it.
 
 | set | 7-Zip + PPA | zpaq-std -sa -m5 | zpaq-std -m5 | Aqueous | 7-Zip |
 |---|---|---|---|---|---|
-| corpus (70) | **41.98%**, 65.3 / 29.2 s | 83.33%, 63.3 / 61.6 s | 83.26%, 119.2 / 123.4 s | 94.18%, 2.0 / 0.3 s | 84.36%, 3.1 / 0.5 s |
+| corpus (70) | **41.98%**, 61.5 / 27.7 s | 83.33%, 63.3 / 61.6 s | 83.26%, 119.2 / 123.4 s | 94.18%, 2.0 / 0.3 s | 84.36%, 3.1 / 0.5 s |
 | photos (20) | **60.51%**, 5.8 / 2.3 s | 66.17%, 15.7 / 13.3 s | 96.31%, 170.2 / 168.9 s | 81.42%, 1.2 / 0.4 s | 99.11%, 3.6 / 1.0 s |
-| generated (75) | **25.71%**, 16.9 / 7.3 s | 60.43%, 7.4 / 6.8 s | 69.53%, 46.5 / 45.1 s | 52.27%, 0.9 / 0.2 s | 70.69%, 1.1 / 0.2 s |
+| generated (75) | **25.71%**, 17.3 / 7.3 s | 60.43%, 7.4 / 6.8 s | 69.53%, 46.5 / 45.1 s | 52.27%, 0.9 / 0.2 s | 70.69%, 1.1 / 0.2 s |
 
 7-Zip + PPA is the smallest on every set (0.3.0's plugin, 15/11/2026:
 41.98%, 60.51% and 26.12%, in 66.5 / 29.3 s, 5.8 / 2.3 s and 18.7 / 7.1
@@ -159,18 +168,19 @@ and zpaq-std `-m5` alone barely shrink the photos (99.11%, 96.31%).
 ## How it was measured
 
 - **The machine.** Two Xeon E5-2697A v4 (64 threads), Linux 6.12, shared:
-  PPA and 7-Zip + PPA from 11:33 to 11:45 on 16/11/2026 (load average
-  over one minute 0.5 to 6.6, counting the benchmark's own threads); the
+  PPA and 7-Zip + PPA from 21:43 to 21:55 on 16/11/2026 (load average
+  over one minute 0.8 to 14.0, counting the benchmark's own threads and
+  other agents' jobs); the
   others from 13:41 to 14:50 on 13/11/2026. The load
   average over one minute went from 0.7 to 10.7, counting the benchmark's
   own threads (up to 8); besides them, three game servers (about a
   quarter of one core) and, during the corpus's archives, two or three
   other agents' jobs of one thread each. Every time is the best of three
   runs.
-- **The binaries.** PPA: `ppa-0.4.0-linux-x86_64.tar.gz` and
-  `ppa-0.4.0-lib-linux-x86_64.tar.gz` from the
-  [v0.4.0 release](https://github.com/YadeWira/PPA/releases/tag/v0.4.0),
-  checked against its `SHA256SUMS` (`ppa 0.4.0`, commit `6a5e176`, clang
+- **The binaries.** PPA: `ppa-0.5.0-linux-x86_64.tar.gz` and
+  `ppa-0.5.0-lib-linux-x86_64.tar.gz` from the
+  [v0.5.0 release](https://github.com/YadeWira/PPA/releases/tag/v0.5.0),
+  checked against its `SHA256SUMS` (`ppa 0.5.0`, commit `c17b233`, clang
   18 for the C). packPNG 2.0l (its banner: `packPNG v2.0l`), the build in
   `/usr/bin`. precomp 0.4.7 (the last tag of precomp-cpp, built here with
   gcc 14 and a wrapper that turns gcc 14's new errors for its old C back
@@ -206,10 +216,10 @@ and zpaq-std `-m5` alone barely shrink the photos (99.11%, 96.31%).
 
 The scripts: [`tools/bench/vs.py`](https://github.com/YadeWira/PPA/blob/main/tools/bench/vs.py)
 for the compressors (run with `PACKPNG=/usr/bin/packPNG`, three times for
-each thread count; 0.3.0 and 0.4.0 with `PPA_ONLY=1`, PPA alone), and
+each thread count; 0.3.0 to 0.5.0 with `PPA_ONLY=1`, PPA alone), and
 [`tools/bench/mkgen.py`](https://github.com/YadeWira/PPA/blob/main/tools/bench/mkgen.py)
 (the generated set); the archivers with `arch.sh` in the author's lab
-(`bench021/`, `bench030/` and `bench040/`: `tools/bench/arch.sh` with the plugin and zpaq-std's `-sa`,
+(`bench021/`, `bench030/`, `bench040/` and `bench050/`: `tools/bench/arch.sh` with the plugin and zpaq-std's `-sa`,
 three runs each), with the raw lines of every run. The codec's own
 measurements, and everything tried along the way, are in
 [doc/CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md).

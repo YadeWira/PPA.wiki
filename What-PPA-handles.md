@@ -30,7 +30,12 @@ them all:
     the stream parts from it;
   - since 0.4.0, libdeflate's (1.19 to 1.26) and so oxipng's (its `-o1` is
     libdeflate's level 10, `-o2` 11, `-o3` and over 12), by libdeflate's
-    own compressor at the stream's level: about 10 bytes an image
+    own compressor at the stream's level: about 10 bytes an image;
+  - since 0.5.0, zopfli's (zopflipng, advpng `-z4`), by zopfli's own
+    deflate with the stream's iterations: about 12 bytes an image, for
+    images of up to 64 KiB of bytes at the default level and any at `-3`
+    (rebuilding one is a zopfli run, about 0.2 MB/s). oxipng's `--zopfli`
+    (a Rust port) is not the same: corrections, as before
 - the pixels coded by one of three models, chosen image by image: an image
   of 8-bit samples that is not a palette takes the static model (a table
   lookup a sample: photographs) unless a sample of the image shows it more

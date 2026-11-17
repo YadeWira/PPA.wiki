@@ -34,7 +34,10 @@ static one loses much (drawings). `-3` (`--max`) takes the slowest and
 smallest model for every image: about a tenth smaller on photographs, and
 ten to forty times slower to extract. `-1` (`--fast`, since 0.4.0) never
 takes the slow model where another takes the image: drawings a little
-larger, extracted about three times as fast on the corpus. The level is
+larger, extracted about three times as fast on the corpus. Since 0.5.0
+the level also says which zopfli images (zopflipng's) PPA rebuilds
+exactly, a zopfli run each when extracting: none at `-1`, those of up to
+64 KiB at `-2`, all at `-3`. The level is
 not written in the `.ppa`: `ppa x` needs none. In 7-Zip, `-mx1` to `-mx3`
 are PPA's `-1`, `-mx7` to `-mx9` its `-3`.
 
