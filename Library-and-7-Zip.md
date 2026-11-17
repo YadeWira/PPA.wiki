@@ -112,7 +112,7 @@ if (ppa_compress(png, size, &out, &n, 4) == PPA_OK) {   /* a .ppa */
   `PPA_LEVEL_MAX`; nothing records it, every release reads a file of any
   level.
 - `ppa_free` frees what the library returned (never `free()`);
-  `ppa_version` gives `"ppa 0.5.0"`.
+  `ppa_version` gives `"ppa 0.6.0"`.
 
 Every function can be called from several threads at once, no exception
 leaves the library, and errors are return codes: `PPA_OK`,

@@ -34,8 +34,10 @@ them all:
   - since 0.5.0, zopfli's (zopflipng, advpng `-z4`), by zopfli's own
     deflate with the stream's iterations: about 12 bytes an image, for
     images of up to 64 KiB of bytes at the default level and any at `-3`
-    (rebuilding one is a zopfli run, about 0.2 MB/s). oxipng's `--zopfli`
-    (a Rust port) is not the same: corrections, as before
+    (rebuilding one is a zopfli run, about 0.2 MB/s);
+  - since 0.6.0, oxipng's `--zopfli` too (a Rust port of zopfli, whose
+    optimal pass parts from zopfli's in three places), as zopfli's variant
+    1, with the same limits
 - the pixels coded by one of three models, chosen image by image: an image
   of 8-bit samples that is not a palette takes the static model (a table
   lookup a sample: photographs) unless a sample of the image shows it more

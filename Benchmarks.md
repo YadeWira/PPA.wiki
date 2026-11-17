@@ -25,6 +25,13 @@ count at its own size (every tool took and gave back every file).
 | photos as PNG (1.0 to 2.9 MP) | 20 | 40.3 MB | 73.92% | 103.62% | **60.51%** | 60.51% | 60.51% | 60.51% |
 | generated (zlib levels, filters and strategies, colour types, 16 bits, Adam7, optipng, oxipng) | 75 | 15.7 MB | 75.59% | 95.86% | **57.10%** | 57.10% | 57.52% | 58.86% |
 
+**0.6.0** (17/11/2026, its release binary): the same `.ppa` as 0.5.0 on
+the three sets, byte for byte (they hold no zopfli image; 0.6.0 adds
+oxipng's `--zopfli`, the Rust port, as zopfli's variant 1). Its runs met a
+load of 10 to 25 from other jobs (photos on one thread 33.7 / 13.5 s
+against 0.5.0's 28.3 / 11.5 s), so the tables keep 0.5.0's times; the raw
+lines are in `bench060/`.
+
 0.5.0 rebuilds zopfli's streams (zopflipng, advpng `-z4`) with zopfli's
 own deflate: the three sets hold none, and give 0.4.0's `.ppa` byte for
 byte. On the 42 zopflipng and advpng `-z4` PNGs under 400 KB of the
@@ -219,7 +226,7 @@ for the compressors (run with `PACKPNG=/usr/bin/packPNG`, three times for
 each thread count; 0.3.0 to 0.5.0 with `PPA_ONLY=1`, PPA alone), and
 [`tools/bench/mkgen.py`](https://github.com/YadeWira/PPA/blob/main/tools/bench/mkgen.py)
 (the generated set); the archivers with `arch.sh` in the author's lab
-(`bench021/`, `bench030/`, `bench040/` and `bench050/`: `tools/bench/arch.sh` with the plugin and zpaq-std's `-sa`,
+(`bench021/`, `bench030/`, `bench040/`, `bench050/` and `bench060/`: `tools/bench/arch.sh` with the plugin and zpaq-std's `-sa`,
 three runs each), with the raw lines of every run. The codec's own
 measurements, and everything tried along the way, are in
 [doc/CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md).
