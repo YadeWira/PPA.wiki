@@ -111,8 +111,15 @@ if (ppa_compress(png, size, &out, &n, 4) == PPA_OK) {   /* a .ppa */
   at a level, `PPA_LEVEL_FAST`, `PPA_LEVEL_DEFAULT` (what the others do) or
   `PPA_LEVEL_MAX`; nothing records it, every release reads a file of any
   level.
+- `ppa_deflate_ctx_new` / `ppa_deflate_analyze` / `ppa_deflate_rebuild` /
+  `ppa_deflate_ctx_free` (since 0.7.0): one loose deflate stream at a
+  time (a PDF's, a ZIP's; for PDA), raw or zlib, to the bytes it holds and
+  a recipe (a version byte and PPA's recipe format), and back bit for bit.
+  A context per thread keeps zlib's tables and the last stream's recipe,
+  tried first; `consumed` says where the stream ended. LIBRARY.md has the
+  details.
 - `ppa_free` frees what the library returned (never `free()`);
-  `ppa_version` gives `"ppa 0.6.0"`.
+  `ppa_version` gives `"ppa 0.7.0"`.
 
 Every function can be called from several threads at once, no exception
 leaves the library, and errors are return codes: `PPA_OK`,

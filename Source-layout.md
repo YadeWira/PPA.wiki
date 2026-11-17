@@ -19,6 +19,7 @@ same bits, and the suite demands it (`PPA_NOC=1` runs the Pascal ones).
 | `pas/ppamemc.c` | `memcpy`, `memmove`, `memset` and `memcmp` for the C that is not PPA's own (libdeflate's, zopfli's), linked once |
 | `pas/ppacorr.pas`, `pas/ppacorrc.c` | layer 2b: recipe kind 3 (since 0.3.0), a zlib-like predictor that follows the stream's own parse and the corrections where the stream parts from it, and the tree builders of other encoders (libdeflate, miniz, zopfli); the C has the hash chains and the match search |
 | `pas/ppapreflate.pas` | layer 2 as one stream's API, nothing of PNG in it (for PDA's and PRA's deflate streams too): a deflate stream ↔ its bytes and a recipe (kinds 0 to 3: zlib's parameters, zlib's flushes, miniz's flags, a predictor and its corrections), the search, the recipe's bytes, the rebuild |
+| `pas/ppadeflctx.pas` | libppa's `ppa_deflate_*` (since 0.7.0): a context per thread over `ppapreflate` (the cap, zlib's tables, the last stream's recipe tried first), a recipe's version byte, `consumed` |
 | `pas/ppapixels.pas`, `pas/ppapixc.c` | layer 3: filtered scanlines ↔ each line's filter and the image's bytes, Adam7 pass by pass; the C does Paeth filtering |
 | `pas/ppaarith.pas` | layer 4: PJA's binary arithmetic coder, the adaptive counters, stretch/squash and the mixing, integers only |
 | `pas/ppamodel.pas`, `pas/ppamodelc.c` | layer 5, the slow model: each byte bit by bit, eight contexts, a match model, two weight sets, an APM (what `--max` takes for every image) |
