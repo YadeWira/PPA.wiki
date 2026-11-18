@@ -52,6 +52,20 @@ Upgrade from 0.1.0 if you extract files you did not make. Since 0.1.1 `pas/run_t
 
 Each test demands a minimum number of cases, so one that runs none is not green.
 
+## Coverage-guided fuzzing
+
+`pas/tests/fuzz/` runs libFuzzer (ASan, UBSan) and AFL++ in qemu (a guard
+page after every heap block) on the decoders, the filter and, since
+0.7.1, the library's `ppa_deflate_*`: any stream analyzed (its recipe
+must rebuild it bit for bit), any recipe rebuilt. Their first campaign
+(17/11/2026) found reads of up to 3 bytes past an array in six places:
+FreePascal compiles `w[i] and $1F` on an array of Word, or `b[i] and $20`
+on bytes, to a 4-byte load. FreePascal's heap (and `ppaheap` on Windows)
+leaves room after a block, so none failed in practice, but one read the
+caller's memory (`ppa_deflate_analyze`'s FDICT check on a 2-byte
+stream). All fixed in 0.7.1; a second campaign of 30 minutes a target:
+nothing.
+
 ## How it was measured
 
 Everything is in `/mnt/IA_LAB/agentes/ppa/safety` (`RESULTS.md` has the method and the raw counts); the repository and the sets were not written to. The harness is PJA's (`harness.py`, `fuzz.py`'s `mutate()`, `killtest.sh`, `full.sh`, the symlink tests).

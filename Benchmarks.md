@@ -36,6 +36,10 @@ lines are in `bench060/`.
 files byte for byte (0.7.0 adds the library's `ppa_deflate_*`; the codec's
 choices are unchanged). Not timed again: the tables keep 0.5.0's times.
 
+**0.7.1** (18/11/2026): the same `.ppa` as 0.7.0 on the three sets, 165
+files byte for byte; zopfli's searches are faster (its memory kept within
+a call), and the sets hold no zopfli image.
+
 0.5.0 rebuilds zopfli's streams (zopflipng, advpng `-z4`) with zopfli's
 own deflate: the three sets hold none, and give 0.4.0's `.ppa` byte for
 byte. On the 42 zopflipng and advpng `-z4` PNGs under 400 KB of the

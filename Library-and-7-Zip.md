@@ -119,7 +119,7 @@ if (ppa_compress(png, size, &out, &n, 4) == PPA_OK) {   /* a .ppa */
   tried first; `consumed` says where the stream ended. LIBRARY.md has the
   details.
 - `ppa_free` frees what the library returned (never `free()`);
-  `ppa_version` gives `"ppa 0.7.0"`.
+  `ppa_version` gives `"ppa 0.7.1"`.
 
 Every function can be called from several threads at once, no exception
 leaves the library, and errors are return codes: `PPA_OK`,
