@@ -36,12 +36,17 @@ A codec's name freezes two things with it:
 | codec | since | takes | ZPAQL |
 |---|---|---|---|
 | `ppa1` | PPA 0.2.0, zpaq-std 2.9.0 | PNG, APNG and MNG (no JNG, no MNG holding one) whose every image is 8-bit gray, gray and alpha, RGB or RGBA (Adam7 too), up to 7 MiB of filtered image a file | 19,264 bytes, `comp 0 0 $3 $4 0` |
+| `ppa2` | PPA 0.9.0, zpaq-std (its next release, experimental) | a JNG, or an MNG holding one: each JPEG 8-bit Huffman, sequential or progressive, as PJA's `pja7` takes; the other images as `ppa1`'s, the rest as bytes | 51,009 bytes: `ppa1`'s with PJA's `pja78` JPEG decoder inside, without its arithmetic coder |
 
 What the encoder chooses may still change without a new name (the same
 decoder reads it): an image that the static model would not shrink goes
 as bytes, for one. Its detection answers 2 for a file of the PNG family it
 does not take (palette, 1, 2, 4 or 16 bits, JNG, past the cap), which
-zpaq-std's `+rcmd` stores with the codec's own recommendation.
+zpaq-std's `+rcmd` stores with the codec's own recommendation. `ppa1`
+answers 2 for a JNG and `ppa2` 1, so `-sa` takes a JNG with `ppa2`; `ppa2`
+takes nothing else. A block carries its 51 KB decoder once, so a few small
+JNGs gain nothing and go to `-m` (zpaq-std checks the gain): 13 large JNGs
+came to 74.9% in zpaq-std's own test.
 
 The static model is PPA's for photographs (a table lookup a sample, fast
 to decode in ZPAQL). On drawings and animations it leaves more than PPA's

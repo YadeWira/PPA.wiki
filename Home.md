@@ -33,6 +33,7 @@ PPA belongs to a family of recompressors that share that rule.
 | [POA](https://github.com/YadeWira/POA) | Ogg (Vorbis, Opus, FLAC, Speex, Theora) | (new) |
 | [PDA](https://github.com/YadeWira/PDA) | documents (PDF, Office, OpenDocument, EPUB, CHM, ...) | (new) |
 | [PZA](https://github.com/YadeWira/PZA) | deflate streams: zip, gzip, zlib | packZIP |
+| [PEA](https://github.com/YadeWira/PEA) | executables (PE, ELF, Mach-O), UPX-packed or not | (new) |
 
 | Cousin | What it does | Why a cousin |
 |---|---|---|
@@ -62,7 +63,7 @@ command), [CODEC.md](https://github.com/YadeWira/PPA/blob/main/doc/CODEC.md) (th
 tried, with dates), [FORMAT.md](https://github.com/YadeWira/PPA/blob/main/doc/FORMAT.md) (the `.ppa` file) and
 [LIBRARY.md](https://github.com/YadeWira/PPA/blob/main/doc/LIBRARY.md) (libppa and the 7-Zip plugin).
 
-The formats freeze at 0.9.0; until then a release may write a newer format,
-but every `.ppa` and 7-Zip archive a published release wrote opens in every
-later one. What is fixed, and what may still change, is in
+The formats are fixed since 0.9.0: every `.ppa`, filter stream and 7-Zip
+archive that 0.9.0 or an earlier published release wrote opens in every
+later release. What is fixed, and what may still change, is in
 [doc/STABILITY.md](https://github.com/YadeWira/PPA/blob/main/doc/STABILITY.md).
