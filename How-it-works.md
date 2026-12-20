@@ -24,7 +24,9 @@ the encoder many choices. Each layer gives back exactly what it took.
    gives the very bits back; otherwise the stream goes as bytes
    ([doc/PREFLATE.md](https://github.com/YadeWira/PPA/blob/main/doc/PREFLATE.md)).
 4. **Pixels** (`ppapixels`). Each line's filter is undone, and Adam7's
-   passes split; the filter bytes are kept.
+   passes split; the filter bytes are kept. From stream version 8 (0.9.2)
+   an interlaced image of 8 or 16 bits is put back in raster order and
+   coded as the same image not interlaced, its passes' filters kept apart.
 5. **Model and code** (`ppastatic`, `ppafast`, `ppamodel`, `ppaarith`).
    Three models, chosen image by image from a sample of it: the static one
    (LOCO-I's prediction, each residual in one of 320 contexts, coded by

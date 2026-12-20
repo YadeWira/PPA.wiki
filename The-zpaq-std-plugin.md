@@ -6,7 +6,7 @@ files inside a zpaq archive get PPA's compression. zpaq-std ships it since
 2.9.0 (13/11/2026), in its extra-codecs zip for its six platforms, and
 uses it with `-sa`, after PJA's codecs. It was marked experimental from
 2.9.0; since 2.24.0 (19/12/2026), with PPA 0.9.0's frozen formats and the
-codec `ppa2`, it is stable, beside PJA's. `-sat` and `-sae` name a codec by
+codec `ppa2`, it is stable, beside PJA's; `ppa3` (PPA 0.9.2) is stable from its first release. `-sat` and `-sae` name a codec by
 hand.
 
 ## Installing
@@ -19,7 +19,7 @@ with `VENDOR.md` (the build, what was checked) and `SHA256SUMS`;
 
 ```sh
 zpaq-std a images.zpaq images/ -sa -m5        # every codec whose plugin is there
-zpaq-std a images.zpaq images/ -sa:ppa -m5    # ppa1 alone
+zpaq-std a images.zpaq images/ -sa:ppa1 -m5   # ppa1 alone
 zpaq-std a images.zpaq images/ -sa -rcmd -m5  # and what ppa1 refuses, with its method (below)
 ```
 
@@ -38,6 +38,7 @@ A codec's name freezes two things with it:
 | codec | since | takes | ZPAQL |
 |---|---|---|---|
 | `ppa1` | PPA 0.2.0, zpaq-std 2.9.0 | PNG, APNG and MNG (no JNG, no MNG holding one) whose every image is 8-bit gray, gray and alpha, RGB or RGBA (Adam7 too), up to 7 MiB of filtered image a file | 19,264 bytes, `comp 0 0 $3 $4 0` |
+| `ppa3` | PPA 0.9.2 | what `ppa1` takes, up to 6 MiB of filtered image a file (a larger one is left to `ppa1`: detect says 0); each image with the static model or PPA's fast one, whichever codes its sample smaller: drawings and screenshots 20 to 24% smaller than `ppa1`, photographs about 5%; its ZPAQL extracts about twice as slowly on images | 27,347 bytes: `ppa1`'s with the fast model's decoder inside |
 | `ppa2` | PPA 0.9.0, zpaq-std 2.24.0 | a JNG, or an MNG holding one: each JPEG 8-bit Huffman, sequential or progressive, as PJA's `pja7` takes; the other images as `ppa1`'s, the rest as bytes | 51,009 bytes: `ppa1`'s with PJA's `pja78` JPEG decoder inside, without its arithmetic coder |
 
 What the encoder chooses may still change without a new name (the same
