@@ -4,8 +4,10 @@ PPA also ships as a codec plugin for
 [zpaq-std](https://github.com/YadeWira/zpaq-std), so the PNG, APNG and MNG
 files inside a zpaq archive get PPA's compression. zpaq-std ships it since
 2.9.0 (13/11/2026), in its extra-codecs zip for its six platforms, and
-uses it with `-sa`, after PJA's codecs; it is marked **experimental** in
-that first release. `-sat` and `-sae` name a codec by hand.
+uses it with `-sa`, after PJA's codecs. It was marked experimental from
+2.9.0; since 2.24.0 (19/12/2026), with PPA 0.9.0's frozen formats and the
+codec `ppa2`, it is stable, beside PJA's. `-sat` and `-sae` name a codec by
+hand.
 
 ## Installing
 
@@ -36,7 +38,7 @@ A codec's name freezes two things with it:
 | codec | since | takes | ZPAQL |
 |---|---|---|---|
 | `ppa1` | PPA 0.2.0, zpaq-std 2.9.0 | PNG, APNG and MNG (no JNG, no MNG holding one) whose every image is 8-bit gray, gray and alpha, RGB or RGBA (Adam7 too), up to 7 MiB of filtered image a file | 19,264 bytes, `comp 0 0 $3 $4 0` |
-| `ppa2` | PPA 0.9.0, zpaq-std (its next release, experimental) | a JNG, or an MNG holding one: each JPEG 8-bit Huffman, sequential or progressive, as PJA's `pja7` takes; the other images as `ppa1`'s, the rest as bytes | 51,009 bytes: `ppa1`'s with PJA's `pja78` JPEG decoder inside, without its arithmetic coder |
+| `ppa2` | PPA 0.9.0, zpaq-std 2.24.0 | a JNG, or an MNG holding one: each JPEG 8-bit Huffman, sequential or progressive, as PJA's `pja7` takes; the other images as `ppa1`'s, the rest as bytes | 51,009 bytes: `ppa1`'s with PJA's `pja78` JPEG decoder inside, without its arithmetic coder |
 
 What the encoder chooses may still change without a new name (the same
 decoder reads it): an image that the static model would not shrink goes
