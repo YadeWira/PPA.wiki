@@ -9,6 +9,8 @@ uses it with `-sa`, after PJA's codecs. It was marked experimental from
 codec `ppa2`, it is stable, beside PJA's; `ppa3` (PPA 0.9.2) is stable from its first release, and zpaq-std 2.25.0 (21/12/2026) tries it before `ppa1` (its test set's PNGs 1,282,681 -> 1,158,062 bytes, -9.7%). `-sat` and `-sae` name a codec by
 hand.
 
+From PPA 0.9.3 the plugin parks PJA's models between calls: before, every one of zpaq-std's threads that decoded a JNG with `ppa2` left about 26 MB behind when it ended.
+
 ## Installing
 
 zpaq-std's extra-codecs zip has `ppa.so` (`ppa.dll` on Windows): put it in
